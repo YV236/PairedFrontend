@@ -61,7 +61,6 @@ export default function MessengerPage() {
 
     useEffect(() => {
         setContent(null, "left");
-        setContent(null, "right");
 
         if (!chatId) {
             setContent(null, "main");
