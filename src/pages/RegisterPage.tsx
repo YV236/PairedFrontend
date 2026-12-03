@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import DataInputs, { type DataInputsItem } from "@/components/ui/DataInputs";
+import AppButton from "@/components/ui/AppButton";
+import { MdArrowForward } from "react-icons/md";
 import AuthLayout from "@/layouts/AuthLayout/AuthLayout";
 import { getAuthErrorMessage, registerUser } from "@/api/auth";
 import type { RegisterUserRequest } from "@/contracts/Requests/RegisterUserRequest";
@@ -250,10 +252,13 @@ export default function RegisterPage() {
                                 Skip
                             </button>
                         )}
-                        <button className={styles["auth-submit"]} type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? "Creating…" : currentStep.submitLabel}
-                            <span aria-hidden="true">→</span>
-                        </button>
+                        <AppButton
+                            className={styles["auth-submit"]}
+                            type="submit"
+                            disabled={isSubmitting}
+                            value={isSubmitting ? "Creating…" : currentStep.submitLabel}
+                            icon={<MdArrowForward />}
+                        />
                     </div>
                 </div>
             </form>

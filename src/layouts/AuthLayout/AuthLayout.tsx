@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import BrandButton from "@/components/ui/BrandButton";
-import LinkButton from "@/components/ui/LinkButton";
+import AppButton from "@/components/ui/AppButton";
 import styles from "./AuthLayout.module.css";
 
 type AuthLayoutProps = {
@@ -30,7 +30,7 @@ export default function AuthLayout({
                 <BrandButton to="/" />
                 <div className={styles["auth-switch"]}>
                     <span>{switchPrompt}</span>
-                    <LinkButton to={switchTo} value={switchLabel} variant="outline" size="compact" />
+                    <AppButton to={switchTo} value={switchLabel} variant="outline" size="compact" />
                 </div>
             </header>
 

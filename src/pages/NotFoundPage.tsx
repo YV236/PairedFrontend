@@ -1,5 +1,5 @@
 import BrandButton from "@/components/ui/BrandButton";
-import LinkButton from "@/components/ui/LinkButton";
+import AppButton from "@/components/ui/AppButton";
 import styles from "./NotFoundPage.module.css";
 
 export default function NotFoundPage() {
@@ -10,7 +10,7 @@ export default function NotFoundPage() {
                 <span className={styles["not-found-code"]}>404 · WRONG TURN</span>
                 <h1>This page isn’t playing.</h1>
                 <p>That link doesn’t lead anywhere. Head back and find your people.</p>
-                <LinkButton to="/" value="Back to Paired" />
+                <AppButton to="/" value="Back to Paired" />
             </div>
         </main>
     );

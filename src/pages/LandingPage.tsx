@@ -1,15 +1,8 @@
 import type { CSSProperties } from "react";
 import BrandButton from "@/components/ui/BrandButton";
-import LinkButton from "@/components/ui/LinkButton";
+import AppButton from "@/components/ui/AppButton";
+import { MdArrowOutward } from "react-icons/md";
 import styles from "./LandingPage.module.css";
-
-function ArrowUpRight() {
-    return (
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
 
 function PlayIcon() {
     return (
@@ -53,7 +46,7 @@ export default function LandingPage() {
                     <a href="#how-it-works">How it works</a>
                     <a href="#made-for-sharing">Made for sharing</a>
                 </nav>
-                <LinkButton to="/login" value="Sign in" variant="outline" size="compact" />
+                <AppButton to="/login" value="Sign in" variant="outline" size="compact" />
             </header>
 
             <section className={styles.hero}>
@@ -64,7 +57,7 @@ export default function LandingPage() {
                         Send a song from the streaming app you love. Paired finds it on your friend’s platform, so you can share the feeling without the link hunt.
                     </p>
                     <div className={styles["hero-actions"]}>
-                        <LinkButton to="/register" value="Start sharing" />
+                        <AppButton to="/register" value="Start sharing" />
                         <a className={styles["text-cta"]} href="#how-it-works"><span className={styles["play-icon"]}><PlayIcon /></span> See how it works</a>
                     </div>
                     <p className={styles["hero-note"]}><span className={styles["note-check"]}>✓</span> One track in. Their version out.</p>
@@ -118,7 +111,7 @@ export default function LandingPage() {
                     {steps.map((step) => (
                         <article className={styles["step-card"]} key={step.number}>
                             <span className={styles["step-number"]}>{step.number}</span>
-                            <span className={styles["step-arrow"]}><ArrowUpRight /></span>
+                            <span className={styles["step-arrow"]}><MdArrowOutward /></span>
                             <h3>{step.title}</h3>
                             <p>{step.description}</p>
                         </article>
@@ -129,7 +122,7 @@ export default function LandingPage() {
             <section className={styles["closing-cta"]}>
                 <div className={styles["closing-mark"]}><img src="/favicon.svg" alt="" /></div>
                 <div><p className={styles["closing-kicker"]}>PASS THE GOOD STUFF ON</p><h2>Good music sounds<br />better shared.</h2></div>
-                <LinkButton className={styles["closing-button"]} to="/register" value="Let’s go" />
+                <AppButton className={styles["closing-button"]} to="/register" value="Let’s go" />
                 <span className={`${styles["closing-spark"]} ${styles["closing-spark-one"]}`}>✳</span>
                 <span className={`${styles["closing-spark"]} ${styles["closing-spark-two"]}`}>✦</span>
             </section>

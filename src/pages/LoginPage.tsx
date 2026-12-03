@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import DataInputs, { type DataInputsItem } from "@/components/ui/DataInputs";
+import AppButton from "@/components/ui/AppButton";
+import { MdArrowForward } from "react-icons/md";
 import AuthLayout from "@/layouts/AuthLayout/AuthLayout";
 import type { LoginUserRequest } from "@/contracts/Requests/LoginUserRequest";
 import styles from "./AuthPage.module.css";
@@ -94,9 +96,13 @@ export default function LoginPage() {
 
                 {error && <p className={`${styles["auth-message"]} ${styles["auth-error"]}`} role="alert">{error}</p>}
 
-                <button className={styles["auth-submit"]} type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Signing in…" : "Sign in"}<span aria-hidden="true">→</span>
-                </button>
+                <AppButton
+                    className={styles["auth-submit"]}
+                    type="submit"
+                    disabled={isSubmitting}
+                    value={isSubmitting ? "Signing in…" : "Sign in"}
+                    icon={<MdArrowForward />}
+                />
 
                 <p className={styles["auth-switch-copy"]}>
                     New here? <Link to="/register">Create your free account</Link>
